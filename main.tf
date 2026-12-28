@@ -8,12 +8,12 @@ resource "aws_iam_account_password_policy" "vss" {
   require_uppercase_characters   = var.password_configuration_require_uppercase_characters
   minimum_password_length        = var.password_configuration_minimum_length
 
-  password_reuse_prevention      = var.password_configuration_reuse_prevention
-  max_password_age               = var.password_configuration_max_age
+  password_reuse_prevention = var.password_configuration_reuse_prevention
+  max_password_age          = var.password_configuration_max_age
 }
 
 resource "aws_organizations_organization" "vss_org" {
-  count = var.analyzer_enabled && var.analyzer_type == "ORGANIZATION" ? 1 : 0
+  count                         = var.analyzer_enabled && var.analyzer_type == "ORGANIZATION" ? 1 : 0
   aws_service_access_principals = ["access-analyzer.amazonaws.com"]
 }
 
@@ -43,8 +43,8 @@ resource "aws_iam_saml_provider" "vss" {
 resource "aws_iam_user" "vss" {
   count = var.user_create ? 1 : 0
 
-  name          = var.user_name
-  path          = var.user_path
+  name = var.user_name
+  path = var.user_path
 
   force_destroy = var.user_force_destroy
 }
@@ -52,7 +52,7 @@ resource "aws_iam_user" "vss" {
 resource "aws_iam_access_key" "vss" {
   count = var.access_key_create ? 1 : 0
 
-  user          = var.access_key_user_name
+  user = var.access_key_user_name
 }
 
 resource "aws_iam_policy" "vss" {
@@ -68,34 +68,34 @@ resource "aws_iam_policy" "vss" {
 resource "aws_iam_role" "vss" {
   count = var.role_create ? 1 : 0
 
-  name                  = var.role_name
-  assume_role_policy    = templatefile("${var.role_path}/${var.role_name}.json", {
+  name = var.role_name
+  assume_role_policy = templatefile("${var.role_path}/${var.role_name}.json", {
     name    = "${var.role_name}"
     account = "${var.accountID}"
   })
 
-  max_session_duration  = var.role_session_duration
+  max_session_duration = var.role_session_duration
 }
 
 resource "aws_iam_role_policy_attachment" "vss" {
   count = var.role_create ? length(var.role_policies) : 0
 
-  role                  = aws_iam_role.vss[0].name
-  policy_arn            = element(var.role_policies, count.index)
+  role       = aws_iam_role.vss[0].name
+  policy_arn = element(var.role_policies, count.index)
 }
 
 resource "aws_iam_instance_profile" "vss" {
   count = var.role_create ? 1 : 0
 
-  name                  = var.role_name
-  role                  = aws_iam_role.vss[0].name
+  name = var.role_name
+  role = aws_iam_role.vss[0].name
 }
 
 resource "aws_iam_group" "vss" {
   count = var.group_create ? 1 : 0
 
-  name  = var.group_name
-  path  = var.group_path
+  name = var.group_name
+  path = var.group_path
 }
 
 resource "aws_iam_group_membership" "vss" {
@@ -117,7 +117,7 @@ resource "aws_iam_group_policy_attachment" "vss" {
 resource "aws_iam_openid_connect_provider" "vss" {
   count = var.oidc_enabled ? 1 : 0
 
-  url = var.oidc_url
-  client_id_list = var.oidc_client_id_list
+  url             = var.oidc_url
+  client_id_list  = var.oidc_client_id_list
   thumbprint_list = var.oidc_thumbprint_list
 }
