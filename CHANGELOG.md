@@ -12,3 +12,7 @@
 ## [v2.0] (2026-12-28)
 
 - Support for AWS provider v6 (`>= 5.8, < 7.0`)
+
+## [v3.0] (2026-12-28)
+
+- Require AWS provider v6 (`>= 6.0, < 7.0`)
