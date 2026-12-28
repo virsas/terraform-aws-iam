@@ -20,13 +20,13 @@ A Terraform module for managing [AWS Identity and Access Management (IAM)](https
 | Name | Version |
 |------|---------|
 | <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | >= 1.0 |
-| <a name="requirement_aws"></a> [aws](#requirement\_aws) | ~> 5.0 |
+| <a name="requirement_aws"></a> [aws](#requirement\_aws) | >= 5.8, < 7.0 |
 
 ## Providers
 
 | Name | Version |
 |------|---------|
-| <a name="provider_aws"></a> [aws](#provider\_aws) | ~> 5.0 |
+| <a name="provider_aws"></a> [aws](#provider\_aws) | >= 5.8, < 7.0 |
 
 ---
 
@@ -38,7 +38,7 @@ Manage only the account password policy. All other features stay disabled:
 
 ```hcl
 module "iam_password_policy" {
-  source = "git::https://github.com/virsas/terraform-aws-iam.git?ref=v1.1"
+  source = "git::https://github.com/virsas/terraform-aws-iam.git?ref=v2.0"
 
   accountID = "123456789012"
 
@@ -55,7 +55,7 @@ Create a user, issue an access key for it and place it in a group that carries a
 
 ```hcl
 module "iam_user" {
-  source = "git::https://github.com/virsas/terraform-aws-iam.git?ref=v1.1"
+  source = "git::https://github.com/virsas/terraform-aws-iam.git?ref=v2.0"
 
   accountID = "123456789012"
 
@@ -66,7 +66,7 @@ module "iam_user" {
 }
 
 module "iam_user_key" {
-  source = "git::https://github.com/virsas/terraform-aws-iam.git?ref=v1.1"
+  source = "git::https://github.com/virsas/terraform-aws-iam.git?ref=v2.0"
 
   accountID = "123456789012"
 
@@ -75,7 +75,7 @@ module "iam_user_key" {
 }
 
 module "iam_group" {
-  source = "git::https://github.com/virsas/terraform-aws-iam.git?ref=v1.1"
+  source = "git::https://github.com/virsas/terraform-aws-iam.git?ref=v2.0"
 
   accountID = "123456789012"
 
@@ -99,7 +99,7 @@ Both templates receive the `name` and `account` variables, so they can reference
 
 ```hcl
 module "iam_policy" {
-  source = "git::https://github.com/virsas/terraform-aws-iam.git?ref=v1.1"
+  source = "git::https://github.com/virsas/terraform-aws-iam.git?ref=v2.0"
 
   accountID = "123456789012"
 
@@ -109,7 +109,7 @@ module "iam_policy" {
 }
 
 module "iam_role" {
-  source = "git::https://github.com/virsas/terraform-aws-iam.git?ref=v1.1"
+  source = "git::https://github.com/virsas/terraform-aws-iam.git?ref=v2.0"
 
   accountID = "123456789012"
 
@@ -133,7 +133,7 @@ The SAML metadata document is expected at `./xml/iam/VssOkta.xml`:
 
 ```hcl
 module "iam_identity" {
-  source = "git::https://github.com/virsas/terraform-aws-iam.git?ref=v1.1"
+  source = "git::https://github.com/virsas/terraform-aws-iam.git?ref=v2.0"
 
   accountID = "123456789012"
 
